@@ -1,0 +1,40 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Not a service container: the MinIO image needs a "server" command,
+      # which services cannot pass.
+      - name: Start MinIO
+        run: |
+          docker run -d --name minio -p 9000:9000 \
+            -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin \
+            quay.io/minio/minio:latest server /data
+          docker run --rm --network host --entrypoint sh quay.io/minio/mc:latest -c \
+            'until mc alias set minio http://127.0.0.1:9000 minioadmin minioadmin; do sleep 1; done; mc mb --ignore-existing minio/test-bucket'
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: fileinfo
+          coverage: none
+
+      - run: composer validate --strict
+
+      - uses: ramsey/composer-install@v4
+
+      - run: vendor/bin/pest
+        env:
+          MINIO_ENDPOINT: http://127.0.0.1:9000
+          MINIO_KEY: minioadmin
+          MINIO_SECRET: minioadmin
+          MINIO_BUCKET: test-bucket

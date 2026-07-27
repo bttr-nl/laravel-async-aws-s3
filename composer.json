@@ -1,0 +1,55 @@
+{
+    "name": "bttr/laravel-async-aws-s3",
+    "description": "Laravel filesystem driver backed by the AsyncAws S3 client instead of the AWS SDK.",
+    "keywords": ["laravel", "filesystem", "flysystem", "s3", "async-aws", "storage"],
+    "license": "MIT",
+    "type": "library",
+    "scripts": {
+        "lint": "pint --test",
+        "test": "pest"
+    },
+    "require": {
+        "php": "^8.5",
+        "async-aws/simple-s3": "^3.0",
+        "illuminate/filesystem": "^13.0",
+        "illuminate/support": "^13.0",
+        "league/flysystem-async-aws-s3": "^3.31"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "league/flysystem-aws-s3-v3": "^3.25",
+        "league/flysystem-path-prefixing": "^3.25",
+        "league/flysystem-read-only": "^3.25",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^4.0"
+    },
+    "suggest": {
+        "league/flysystem-path-prefixing": "Required to use the disk 'prefix' option (^3.25.1).",
+        "league/flysystem-read-only": "Required to use read-only disks (^3.25.1)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Bttr\\Laravel\\AsyncAwsS3\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Bttr\\Laravel\\AsyncAwsS3\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Bttr\\Laravel\\AsyncAwsS3\\AsyncAwsS3ServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
